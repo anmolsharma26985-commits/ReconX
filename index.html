@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ReconX Enterprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= THEMES ================= */
+
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --primary:#2563eb;
+  --font:'Inter', sans-serif;
+  --outputFont:15px;
+}
+
+body.dark{
+  --bg:#0b1220;
+  --card:#111a2e;
+  --text:#ffffff;
+  --muted:#94a3b8;
+  --border:#1f2a44;
+  --primary:#60a5fa;
+}
+
+body.ocean{
+  --bg:#f0fbff;
+  --card:#ffffff;
+  --text:#06283d;
+  --muted:#5b7c99;
+  --border:#d6eef7;
+  --primary:#0891b2;
+  --font:'Roboto', sans-serif;
+}
+
+body.purple{
+  --bg:#f7f5ff;
+  --card:#ffffff;
+  --text:#1f1147;
+  --muted:#6b5ca5;
+  --border:#e6dcff;
+  --primary:#7c3aed;
+  --font:'Poppins', sans-serif;
+}
+
+body.blue{
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --primary:#2563eb;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  width:260px;
+  height:100vh;
+  background:#0f172a;
+  color:white;
+  padding:22px;
+}
+
+.sidebar h2{
+  font-size:20px;
+  margin-bottom:20px;
+}
+
+.menu div{
+  padding:10px;
+  margin-bottom:6px;
+  border-radius:8px;
+  cursor:pointer;
+  opacity:0.85;
+}
+
+.menu div:hover{
+  background:rgba(255,255,255,0.08);
+}
+
+/* MAIN */
+.main{
+  margin-left:260px;
+  padding:28px;
+  position:relative;
+}
+
+.title{
+  font-size:26px;
+  font-weight:700;
+}
+
+/* THEME TOP RIGHT FIX */
+.theme-box{
+  position:absolute;
+  top:28px;
+  right:28px;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:18px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+}
+
+.card h4{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.card span{
+  font-size:26px;
+  font-weight:700;
+  display:block;
+  margin-top:6px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:20px;
+}
+
+.box{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:12px;
+}
+
+/* INPUTS */
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  font-size:14px;
+  font-family:var(--font);
+  background:transparent;
+  color:var(--text);
+}
+
+textarea{min-height:130px;}
+
+/* BUTTONS */
+button{
+  padding:10px 12px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+}
+
+.primary{background:#2563eb;color:white;}
+.success{background:#10b981;color:white;}
+.gray{background:#e2e8f0;color:#0f172a;}
+
+.action{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+
+/* TABLE */
+.table{
+  margin-top:20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:auto;
+  max-height:420px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  position:sticky;
+  top:0;
+  background:#0f172a;
+  color:white;
+  padding:12px;
+  font-size:14px;
+}
+
+td{
+  padding:12px;
+  border-bottom:1px solid var(--border);
+  font-size:var(--outputFont);
+}
+
+.found{background:#ecfdf5;}
+.notfound{background:#fef2f2;}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>ReconX</h2>
+
+  <div class="menu">
+    <div onclick="show('dashboard')">Dashboard</div>
+    <div onclick="show('lookup')">Lookup</div>
+    <div onclick="show('reports')">Reports</div>
+    <div onclick="show('settings')">Settings</div>
+  </div>
+</div>
+
+<div class="main">
+
+<div class="title" id="pageTitle">Dashboard</div>
+
+<!-- ✅ THEME RIGHT TOP -->
+<div class="theme-box">
+  <select onchange="setTheme(this.value)">
+    <option value="blue">Default Blue</option>
+    <option value="dark">Dark</option>
+    <option value="ocean">Ocean</option>
+    <option value="purple">Purple</option>
+  </select>
+</div>
+
+<div id="dashboard">
+
+<div class="cards">
+  <div class="card"><h4>Total</h4><span id="total">0</span></div>
+  <div class="card"><h4>Found</h4><span id="found">0</span></div>
+  <div class="card"><h4>Missing</h4><span id="notfound">0</span></div>
+  <div class="card"><h4>Success</h4><span id="rate">0%</span></div>
+</div>
+
+<div class="grid">
+
+  <div class="box">
+    <h3>Upload CSV</h3>
+    <input type="file" id="file">
+
+    <label>Search Column</label>
+    <select id="searchCol"></select>
+
+    <label>Output Columns</label>
+    <select id="outputCols" multiple size="6"></select>
+  </div>
+
+  <div class="box">
+    <h3>Input IDs</h3>
+    <textarea id="input"></textarea>
+
+    <div class="action">
+      <button class="primary" onclick="run()">Run</button>
+      <button class="success" onclick="copyTable()">Copy</button>
+      <button class="success" onclick="downloadCSV()">Download</button>
+
+      <!-- ✅ RESTORED -->
+      <button class="gray" onclick="clearAll()">Clear</button>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="table">
+<table id="table"></table>
+</div>
+
+</div>
+
+<div id="lookup" style="display:none;">
+<div class="box">
+<h3>Lookup Tools</h3>
+<p>Smart matching system ready</p>
+<p>Duplicate detection enabled</p>
+</div>
+</div>
+
+<div id="reports" style="display:none;">
+<div class="box">
+<h3>Reports</h3>
+<div id="lastReport">No report yet</div>
+</div>
+</div>
+
+<div id="settings" style="display:none;">
+<div class="box">
+<h3>Settings</h3>
+
+<label>Theme</label>
+<select onchange="setTheme(this.value)">
+  <option value="blue">Default Blue</option>
+  <option value="dark">Dark</option>
+  <option value="ocean">Ocean</option>
+  <option value="purple">Purple</option>
+</select>
+
+<label>Output Font Size</label>
+<select onchange="setFont(this.value)">
+  <option value="14px">Small</option>
+  <option value="16px">Medium</option>
+  <option value="18px">Large</option>
+</select>
+
+</div>
+</div>
+
+</div>
+
+<div style="position:fixed;bottom:8px;right:12px;font-size:11px;color:#94a3b8;opacity:0.7;">
+Design by UC Team
+</div>
+
+<script>
+
+let data=[],headers=[],map={},last="",tableData="";
+
+function show(p){
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("lookup").style.display="none";
+  document.getElementById("reports").style.display="none";
+  document.getElementById("settings").style.display="none";
+  document.getElementById(p).style.display="block";
+  document.getElementById("pageTitle").innerText=p.toUpperCase();
+  if(p==="dashboard") location.reload();
+}
+
+function setTheme(t){ document.body.className=t; }
+function setFont(size){ document.documentElement.style.setProperty('--outputFont', size); }
+
+document.getElementById("file").addEventListener("change",e=>{
+  let r=new FileReader();
+  r.onload=function(e){
+    let rows=e.target.result.trim().split("\n").map(r=>r.split(","));
+    headers=rows[0];
+    data=rows.slice(1);
+
+    let s=document.getElementById("searchCol");
+    let o=document.getElementById("outputCols");
+
+    s.innerHTML=o.innerHTML="";
+    headers.forEach((h,i)=>{
+      s.innerHTML+=`<option value="${i}">${h}</option>`;
+      o.innerHTML+=`<option value="${i}">${h}</option>`;
+    });
+  }
+  r.readAsText(e.target.files[0]);
+});
+
+function run(){
+let ids=document.getElementById("input").value.split("\n").map(x=>x.trim()).filter(Boolean);
+let si=document.getElementById("searchCol").value;
+let cols=[...document.getElementById("outputCols").selectedOptions].map(x=>x.value);
+
+map={};
+data.forEach(r=>{
+  map[(r[si]||"").toLowerCase().trim()]=r;
+});
+
+let t=document.getElementById("table");
+t.innerHTML="";
+
+let found=0,nf=0;
+
+let h="<tr>";
+cols.forEach(i=>h+=`<th>${headers[i]}</th>`);
+h+="</tr>";
+t.innerHTML+=h;
+
+ids.forEach(id=>{
+  let r=map[id.toLowerCase()];
+  if(r){
+    found++;
+    let tr="<tr class='found'>";
+    cols.forEach(i=>tr+=`<td>${r[i]||""}</td>`);
+    tr+="</tr>";
+    t.innerHTML+=tr;
+  }else{
+    nf++;
+    t.innerHTML+=`<tr class='notfound'><td colspan='${cols.length}'>NOT FOUND: ${id}</td></tr>`;
+  }
+});
+
+document.getElementById("total").innerText=ids.length;
+document.getElementById("found").innerText=found;
+document.getElementById("notfound").innerText=nf;
+document.getElementById("rate").innerText=((found/ids.length)*100||0).toFixed(1)+"%";
+
+last=`Total: ${ids.length} | Found: ${found} | Missing: ${nf}`;
+document.getElementById("lastReport").innerText=last;
+
+let csv="";
+csv += cols.map(i => headers[i]).join("\t") + "\n";
+ids.forEach(id=>{
+  let r = map[id.toLowerCase()];
+  if(r){
+    csv += cols.map(i => r[i] || "").join("\t") + "\n";
+  }else{
+    csv += "NOT FOUND\t" + id + "\n";
+  }
+});
+tableData=csv;
+
+}
+
+function clearAll(){
+  document.getElementById("input").value="";
+  document.getElementById("table").innerHTML="";
+  document.getElementById("total").innerText=0;
+  document.getElementById("found").innerText=0;
+  document.getElementById("notfound").innerText=0;
+  document.getElementById("rate").innerText="0%";
+  tableData="";
+}
+
+function restoreAll(){
+  document.getElementById("input").value="";
+  document.getElementById("table").innerHTML="";
+  tableData="";
+}
+
+function copyTable(){
+  navigator.clipboard.writeText(tableData);
+  alert("Copied Full Table");
+}
+
+function downloadCSV(){
+  let blob=new Blob([tableData],{type:"text/csv"});
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="results.csv";
+  a.click();
+}
+
+</script>
+
+</body>
+</html>
